@@ -1,0 +1,45 @@
+name: Atualizar quadro de horas
+
+on:
+  schedule:
+    - cron: '10 4 * * *' # 00:10 em Cuiabá (UTC-4): o quadro anda um dia
+  push:
+    branches: [main]
+    paths:
+      - data/hours.json
+      - data/config.json
+      - scripts/**
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-quadro
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Gerar SVGs
+        run: node scripts/gerar-quadro.mjs
+      - name: Commit se mudou
+        run: |
+          if git diff --quiet -- assets; then
+            echo "Nada mudou nos SVGs."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git commit -m "quadro: atualiza SVGs de horas ($(TZ=America/Cuiaba date +%F))"
+          for tentativa in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

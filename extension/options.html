@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Horas no GitHub: opções</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Horas no GitHub</h1>
+  <p class="suave">Conta o tempo em que uma aba do github.com está ativa, a janela do Chrome está em foco e você não está ocioso (60 s sem mexer no mouse ou teclado). O total por dia é enviado para <code>data/hours.json</code> do repositório do perfil.</p>
+
+  <form id="form">
+    <label for="token">Token fine-grained do GitHub</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+    <p class="suave">Crie em github.com/settings/personal-access-tokens com acesso só ao repositório abaixo e a permissão <strong>Contents: Read and write</strong>. O token fica só neste navegador (chrome.storage.local), nunca no repositório.</p>
+
+    <label for="repo">Repositório</label>
+    <input id="repo" placeholder="ZublerGui/ZublerGui">
+
+    <label for="branch">Branch</label>
+    <input id="branch" placeholder="main">
+
+    <div class="acoes">
+      <button class="principal" type="submit">Salvar</button>
+      <button id="sincronizar" type="button">Sincronizar agora</button>
+      <button id="apagar" type="button">Apagar token</button>
+    </div>
+  </form>
+
+  <div id="status" class="status" role="status" hidden></div>
+
+  <h2>Últimos dias</h2>
+  <table>
+    <thead><tr><th>Dia</th><th>Tempo</th></tr></thead>
+    <tbody id="dias"></tbody>
+  </table>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

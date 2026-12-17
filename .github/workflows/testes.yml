@@ -1,0 +1,34 @@
+name: Testes
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths-ignore:
+      - data/hours.json
+      - assets/**
+
+permissions:
+  contents: read
+
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: relatorio-playwright
+          path: |
+            playwright-report/
+            screenshots/
+          retention-days: 7

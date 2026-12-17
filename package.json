@@ -1,0 +1,18 @@
+{
+  "name": "zublergui-perfil",
+  "private": true,
+  "type": "module",
+  "description": "README de perfil do GitHub com quadro de horas de uso",
+  "scripts": {
+    "gerar": "node scripts/gerar-quadro.mjs",
+    "exemplo": "node scripts/gerar-quadro.mjs --dados tests/fixtures/horas-exemplo.json --config tests/fixtures/config-exemplo.json --saida test-results/exemplo --hoje 2026-12-17",
+    "test": "playwright test",
+    "screenshots:readme": "playwright test --config playwright.readme.config.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}
