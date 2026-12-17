@@ -11,7 +11,7 @@
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
 <rect x="0.5" y="0.5" width="805" height="251" rx="10" fill="#0d1117" stroke="#3d444d"/>
-<text x="20" y="40" data-total="0.1800"><tspan font-size="26" font-weight="700">0,2 h</tspan><tspan dx="10" font-size="14" class="suave">no GitHub no último ano · 1 dia ativo</tspan></text>
+<text x="20" y="40" data-total="0.1900"><tspan font-size="26" font-weight="700">0,2 h</tspan><tspan dx="10" font-size="14" class="suave">no GitHub no último ano · 1 dia ativo</tspan></text>
 <text x="786" y="40" font-size="12" class="suave" text-anchor="end" data-nota="cabecalho">contagem iniciada em 17/12/2026 · atualizado em 17/12/2026</text>
 <text x="44" y="84" font-size="11" class="suave">dez</text>
 <text x="86" y="84" font-size="11" class="suave">jan</text>
@@ -398,7 +398,7 @@
 <rect x="772" y="106" width="11" height="11" rx="2.5" fill="#21262d" class="q" stroke="#30363d" stroke-width="1" style="animation-delay:0.936s" data-dia="2026-12-14" data-horas="0" data-faixa="vazio"><title>seg, 14 de dez. de 2026: sem uso</title></rect>
 <rect x="772" y="120" width="11" height="11" rx="2.5" fill="#21262d" class="q" stroke="#30363d" stroke-width="1" style="animation-delay:0.936s" data-dia="2026-12-15" data-horas="0" data-faixa="vazio"><title>ter, 15 de dez. de 2026: sem uso</title></rect>
 <rect x="772" y="134" width="11" height="11" rx="2.5" fill="#21262d" class="q" stroke="#30363d" stroke-width="1" style="animation-delay:0.936s" data-dia="2026-12-16" data-horas="0" data-faixa="vazio"><title>qua, 16 de dez. de 2026: sem uso</title></rect>
-<rect x="772" y="148" width="11" height="11" rx="2.5" fill="#2f6fed" class="q hoje" stroke="#e6edf3" stroke-width="1.5" style="animation-delay:0.936s" data-dia="2026-12-17" data-horas="0.18" data-faixa="azul"><title>qui, 17 de dez. de 2026: 11 min</title></rect>
+<rect x="772" y="148" width="11" height="11" rx="2.5" fill="#2f6fed" class="q hoje" stroke="#e6edf3" stroke-width="1.5" style="animation-delay:0.936s" data-dia="2026-12-17" data-horas="0.19" data-faixa="azul"><title>qui, 17 de dez. de 2026: 11 min</title></rect>
 </g>
 <g data-legenda="faixas">
 <rect x="44" y="206" width="11" height="11" rx="2.5" fill="#21262d" stroke="#30363d" data-legenda-faixa="vazio"/><text x="61" y="216" font-size="12" class="suave">sem uso</text>
