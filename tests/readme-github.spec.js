@@ -13,6 +13,11 @@ test('README da branch renderizado no GitHub (tema escuro)', async ({ page }) =>
   // espera as imagens (SVGs) carregarem e as animações terminarem
   await expect.poll(() => artigo.locator('img').evaluateAll((imgs) => imgs.every((i) => i.complete && i.naturalWidth > 0))).toBe(true);
   await page.waitForTimeout(3500);
-  await artigo.screenshot({ path: 'screenshots/readme-github-escuro.png' });
   await page.screenshot({ path: 'screenshots/readme-github-escuro-topo.png' });
+  // página inteira recortada no README (evita o cabeçalho fixo do GitHub cobrindo o topo)
+  const caixa = await artigo.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height };
+  });
+  await page.screenshot({ path: 'screenshots/readme-github-escuro.png', fullPage: true, clip: caixa });
 });

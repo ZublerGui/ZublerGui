@@ -28,6 +28,7 @@ test('sem dados: barras zeradas e média sem dados', () => {
   const svg = gerarGraficoSvg({}, { hoje: HOJE });
   expect(svg.match(/data-dias="0"/g)).toHaveLength(5);
   expect(svg).toContain('>– h</text>');
+  expect(svg).toContain('as barras crescem conforme as horas forem contadas');
 });
 
 test('gráfico com dados de exemplo abre no navegador e tira screenshot', async ({ page }) => {

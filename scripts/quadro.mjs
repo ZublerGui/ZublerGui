@@ -290,6 +290,9 @@ export function gerarGraficoSvg(horasBrutas, { hoje, tema = 'escuro' } = {}) {
     svg += `<rect x="${inicioRotulo}" y="${base + 14}" width="10" height="10" rx="2" fill="${f.cor}"/>`;
     svg += `<text x="${inicioRotulo + 15}" y="${base + 23}" font-size="12" class="suave">${esc(f.rotulo)}</text>\n`;
   });
+  if (ano.diasAtivos === 0) {
+    svg += `<text x="${largura / 2}" y="${topo + alturaMax / 2 + 10}" font-size="13" class="suave" text-anchor="middle" data-nota="vazio">as barras crescem conforme as horas forem contadas</text>\n`;
+  }
   svg += `<text x="${areaX + areaL}" y="${altura - 12}" font-size="11" class="suave" text-anchor="end">altura da barra = número de dias</text>\n`;
   svg += '</svg>\n';
   return svg;
