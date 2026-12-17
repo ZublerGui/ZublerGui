@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="806" height="270" viewBox="0 0 806 270" role="img" aria-labelledby="titulo desc">
+<title id="titulo">Dias do último ano em cada faixa de horas</title>
+<desc id="desc">Dias do último ano em cada faixa de horas. 0–2 h: 0 dias; 2–4 h: 0 dias; 4–6 h: 0 dias; 6–8 h: 0 dias; acima de 8 h: 0 dias. média por dia ativo: sem dados ainda.</desc>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; fill: #1f2328; }
+  .suave { fill: #59636e; }
+  .barra { transform-box: fill-box; transform-origin: 50% 100%; animation: crescer .9s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes crescer { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  .valor { animation: surgir .4s ease-out both; }
+  @keyframes surgir { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect x="0.5" y="0.5" width="805" height="269" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="20" y="36" font-size="16" font-weight="600">Dias por faixa de horas</text>
+<text x="20" y="56" font-size="12" class="suave">quantos dias do último ano caíram em cada cor do quadro</text>
+<text x="786" y="38" font-size="22" font-weight="700" text-anchor="end" data-media="0.0000">– h</text>
+<text x="786" y="56" font-size="12" class="suave" text-anchor="end">média por dia ativo · 0 dias</text>
+<line x1="44" y1="218.5" x2="782" y2="218.5" stroke="#d1d9e0" stroke-width="1"/>
+<rect x="75.8" y="216" width="84" height="2" fill="#2f6fed" opacity=".5" data-barra="azul" data-dias="0"><title>0–2 h: 0 dias</title></rect>
+<text class="valor" x="117.8" y="210" font-size="14" font-weight="700" text-anchor="middle" style="animation-delay:0.50s" data-valor="azul">0</text>
+<rect x="94.05" y="232" width="10" height="10" rx="2" fill="#2f6fed"/><text x="109.05" y="241" font-size="12" class="suave">0–2 h</text>
+<rect x="223.39999999999998" y="216" width="84" height="2" fill="#1f9d55" opacity=".5" data-barra="verde" data-dias="0"><title>2–4 h: 0 dias</title></rect>
+<text class="valor" x="265.4" y="210" font-size="14" font-weight="700" text-anchor="middle" style="animation-delay:0.58s" data-valor="verde">0</text>
+<rect x="241.64999999999998" y="232" width="10" height="10" rx="2" fill="#1f9d55"/><text x="256.65" y="241" font-size="12" class="suave">2–4 h</text>
+<rect x="371" y="216" width="84" height="2" fill="#e5b000" opacity=".5" data-barra="amarelo" data-dias="0"><title>4–6 h: 0 dias</title></rect>
+<text class="valor" x="413" y="210" font-size="14" font-weight="700" text-anchor="middle" style="animation-delay:0.66s" data-valor="amarelo">0</text>
+<rect x="389.25" y="232" width="10" height="10" rx="2" fill="#e5b000"/><text x="404.25" y="241" font-size="12" class="suave">4–6 h</text>
+<rect x="518.5999999999999" y="216" width="84" height="2" fill="#e03131" opacity=".5" data-barra="vermelho" data-dias="0"><title>6–8 h: 0 dias</title></rect>
+<text class="valor" x="560.5999999999999" y="210" font-size="14" font-weight="700" text-anchor="middle" style="animation-delay:0.74s" data-valor="vermelho">0</text>
+<rect x="536.8499999999999" y="232" width="10" height="10" rx="2" fill="#e03131"/><text x="551.8499999999999" y="241" font-size="12" class="suave">6–8 h</text>
+<rect x="666.1999999999999" y="216" width="84" height="2" fill="#9b4de0" opacity=".5" data-barra="roxo" data-dias="0"><title>acima de 8 h: 0 dias</title></rect>
+<text class="valor" x="708.1999999999999" y="210" font-size="14" font-weight="700" text-anchor="middle" style="animation-delay:0.82s" data-valor="roxo">0</text>
+<rect x="661.6999999999999" y="232" width="10" height="10" rx="2" fill="#9b4de0"/><text x="676.6999999999999" y="241" font-size="12" class="suave">acima de 8 h</text>
+<text x="782" y="258" font-size="11" class="suave" text-anchor="end">altura da barra = número de dias</text>
+</svg>

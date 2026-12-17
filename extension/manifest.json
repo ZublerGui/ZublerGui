@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Horas no GitHub",
+  "version": "1.0.0",
+  "description": "Conta o tempo com o GitHub aberto e em foco e envia o total por dia para o README de perfil.",
+  "minimum_chrome_version": "120",
+  "permissions": ["tabs", "idle", "storage", "alarms"],
+  "host_permissions": ["https://api.github.com/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "options_page": "options.html",
+  "action": { "default_popup": "popup.html", "default_title": "Horas no GitHub" },
+  "icons": { "16": "icons/icone-16.png", "48": "icons/icone-48.png", "128": "icons/icone-128.png" }
+}
