@@ -1,18 +1,24 @@
-// Service worker: conta o tempo com uma aba do GitHub ativa, janela em foco e usuário não ocioso.
+// Service worker: conta o tempo com o GitHub aberto: qualquer aba do github.com (em qualquer janela,
+// inclusive a janela do app/PWA, em segundo plano ou sem foco) ou o GitHub Desktop aberto.
+// Só pausa com o computador bloqueado/dormindo ou com tudo fechado.
 //
 // Como o service worker do Manifest V3 pode ser desligado a qualquer momento, nada fica só em memória:
-// guardamos em chrome.storage.local o instante em que a contagem começou (`ativoDesde`) e, a cada
-// evento (troca de aba, foco, ociosidade, alarme de 1 minuto), somamos o trecho decorrido nos dias.
+// em chrome.storage.local guardamos o instante em que o trecho atual começou (`ativoDesde`) e os
+// trechos de cada dia (`trechos`, em ms). A cada evento (aba aberta/fechada, bloqueio, alarme de
+// 1 minuto) o trecho em andamento é fechado e juntado aos do dia. O tempo do dia é a UNIÃO dos
+// trechos: várias abas, ou site e Desktop ao mesmo tempo, contam uma vez só.
 import {
-  deBase64, distribuir, diaEmCuiaba, ehGithub, iguais, mesclar, msAteMeiaNoite, paraBase64, segundosParaHoras,
+  adicionarTrecho, calcularDias, deBase64, diaEmCuiaba, ehGithub, iguais, juntarTrechos, mesclar, msAteMeiaNoite,
+  paraBase64, segundosParaHoras,
 } from './tempo.js';
 
-const OCIOSO_SEG = 60;
-const MAX_TRECHO_MS = 3 * 60 * 1000; // se o worker ficou parado mais que isso, não conta o buraco
+// Com o alarme de 1 minuto, um trecho normal dura no máximo ~1 min. Se passou mais que isso desde o
+// último registro, o computador dormiu ou o Chrome ficou parado: esse buraco não conta.
+const LIMITE_BURACO_MS = 3 * 60 * 1000;
+const DIAS_DETALHADOS = 35; // trechos guardados por dia; antes disso fica só o total
+const HOST_DESKTOP = 'com.zublergui.horas_github';
 const ARQUIVO = 'data/hours.json';
 const PADRAO = { repo: 'ZublerGui/ZublerGui', branch: 'main' };
-
-chrome.idle.setDetectionInterval(OCIOSO_SEG);
 
 // --- fila: um registro por vez, para eventos simultâneos não se atropelarem ---
 let fila = Promise.resolve();
@@ -22,41 +28,89 @@ function emFila(fn) {
   return p;
 }
 
-// chrome.idle lê o teclado/mouse do sistema inteiro. Nos testes, `ociosoFixo` simula esse estado
-// ('active' ou 'idle') e vale tanto para a consulta quanto para o evento.
-const sensores = { ociosoFixo: null };
+// Nos testes: `estadoFixo` simula chrome.idle ('active', 'idle' ou 'locked'), `agoraFixo` o relógio e
+// `desktopFalso` a resposta do host do GitHub Desktop ({ rodando, trechos }).
+const sensores = { estadoFixo: null, agoraFixo: null, desktopFalso: null };
+const agora = () => sensores.agoraFixo ?? Date.now();
 
-async function condicoesAtivas(estadoOcioso) {
-  const ocioso = sensores.ociosoFixo ?? estadoOcioso ?? (await chrome.idle.queryState(OCIOSO_SEG));
-  if (ocioso !== 'active') return false;
-  const janela = await chrome.windows.getLastFocused().catch(() => null);
-  if (!janela || !janela.focused) return false;
-  const [aba] = await chrome.tabs.query({ active: true, windowId: janela.id });
-  return Boolean(aba && ehGithub(aba.url ?? aba.pendingUrl ?? ''));
+/** Bloqueado ou dormindo? ('idle', sem mexer no mouse, continua contando.) */
+async function bloqueado(estado) {
+  const e = sensores.estadoFixo ?? estado ?? (await chrome.idle.queryState(15));
+  return e === 'locked';
 }
 
-/** Fecha o trecho em andamento e decide se um novo começa agora. */
-function registrar({ estadoOcioso } = {}) {
+/** Quantas abas do github.com estão abertas, em todas as janelas (normais, pop-up e app/PWA). */
+async function abasGithub() {
+  const abas = await chrome.tabs.query({});
+  return abas.filter((aba) => ehGithub(aba.url || aba.pendingUrl || '')).length;
+}
+
+/**
+ * Pergunta ao host de Native Messaging (desktop/host.ps1) se o GitHub Desktop está aberto e pega os
+ * trechos que o gravador anotou desde `desde` (inclusive com o Chrome fechado).
+ */
+async function consultarDesktop(desde) {
+  try {
+    const r = sensores.desktopFalso
+      ?? (await chrome.runtime.sendNativeMessage(HOST_DESKTOP, { tipo: 'desktop', desde }));
+    if (!r || r.ok === false) throw new Error(r?.erro || 'resposta vazia');
+    return { instalado: true, rodando: Boolean(r.rodando), trechos: Array.isArray(r.trechos) ? r.trechos : [] };
+  } catch (erro) {
+    return { instalado: false, rodando: false, trechos: [], erro: String(erro?.message ?? erro) };
+  }
+}
+
+/**
+ * Fecha o trecho em andamento e decide se um novo começa agora.
+ * `desktop: true` também consulta o GitHub Desktop (no alarme de 1 min e ao abrir o popup); nos outros
+ * eventos vale a última resposta, para não abrir um processo a cada troca de aba.
+ */
+function registrar({ estado, desktop = false } = {}) {
   return emFila(async () => {
-    const agora = Date.now();
-    const { ativoDesde = null, dias = {} } = await chrome.storage.local.get(['ativoDesde', 'dias']);
-    let novosDias = dias;
-    if (ativoDesde) {
-      let fim = agora;
-      // Ao virar ocioso, o último minuto já era ocioso: não conta.
-      if ((sensores.ociosoFixo ?? estadoOcioso) === 'idle') fim = Math.max(ativoDesde, agora - OCIOSO_SEG * 1000);
-      if (fim - ativoDesde > MAX_TRECHO_MS) fim = ativoDesde + MAX_TRECHO_MS;
-      if (fim > ativoDesde) novosDias = distribuir(dias, ativoDesde, fim);
+    const t = agora();
+    const salvo = await chrome.storage.local.get(['ativoDesde', 'trechos', 'base', 'dias', 'desktopStatus', 'desktopLidoAte']);
+    let trechos = salvo.trechos ?? {};
+    // Migração da versão 1.0 (só somava segundos): o que já foi contado vira a base fixa do dia.
+    const base = salvo.base ?? { ...(salvo.dias ?? {}) };
+    let desktopStatus = salvo.desktopStatus ?? { instalado: false, rodando: false };
+    let desktopLidoAte = salvo.desktopLidoAte ?? 0;
+
+    const inicio = salvo.ativoDesde;
+    if (inicio && t > inicio && t - inicio <= LIMITE_BURACO_MS) trechos = adicionarTrecho(trechos, inicio, t);
+
+    const travado = await bloqueado(estado);
+    const limite = diaEmCuiaba(t - DIAS_DETALHADOS * 86400000);
+    if (desktop) {
+      const d = await consultarDesktop(desktopLidoAte);
+      for (const [a, b] of juntarTrechos(d.trechos)) {
+        desktopLidoAte = Math.max(desktopLidoAte, b);
+        if (diaEmCuiaba(b) < limite) continue; // dia antigo já fechado: não mexe
+        trechos = adicionarTrecho(trechos, a, Math.min(b, t));
+      }
+      desktopStatus = { instalado: d.instalado, rodando: d.rodando, erro: d.erro ?? null, quando: t };
     }
-    const ativo = await condicoesAtivas(estadoOcioso);
-    await chrome.storage.local.set({ dias: novosDias, ativoDesde: ativo ? agora : null });
-    await atualizarBadge(novosDias, ativo);
-    return { ativo, dias: novosDias };
+    const site = travado ? 0 : await abasGithub();
+    const ativo = !travado && (site > 0 || desktopStatus.rodando);
+
+    // Dias antigos: guarda só o total.
+    for (const dia of Object.keys(trechos)) {
+      if (dia < limite) {
+        base[dia] = calcularDias(base, { [dia]: trechos[dia] })[dia];
+        delete trechos[dia];
+      }
+    }
+    const dias = calcularDias(base, trechos);
+    const motivo = !ativo ? (travado ? 'bloqueado' : 'fechado') : site > 0 && desktopStatus.rodando ? 'site e Desktop' : site > 0 ? 'site' : 'Desktop';
+    await chrome.storage.local.set({
+      dias, trechos, base, desktopStatus, desktopLidoAte, ativoDesde: ativo ? t : null, estadoAtual: { ativo, motivo, abas: site },
+    });
+    await atualizarBadge(dias, ativo);
+    return { ativo, motivo, abas: site, dias, desktop: desktopStatus };
   });
 }
 
 async function atualizarBadge(dias, ativo) {
-  const seg = dias[diaEmCuiaba(Date.now())] ?? 0;
+  const seg = dias[diaEmCuiaba(agora())] ?? 0;
   const min = Math.floor(seg / 60);
   const texto = min === 0 ? '' : min < 60 ? `${min}m` : `${Math.floor(min / 60)}h`;
   await chrome.action.setBadgeText({ text: texto });
@@ -139,7 +193,7 @@ function agendarVirada() {
 }
 
 chrome.alarms.onAlarm.addListener(async (alarme) => {
-  if (alarme.name === 'tick') await registrar();
+  if (alarme.name === 'tick') await registrar({ desktop: true });
   if (alarme.name === 'sync') await sincronizar('a cada hora');
   if (alarme.name === 'virada') {
     agendarVirada();
@@ -148,32 +202,33 @@ chrome.alarms.onAlarm.addListener(async (alarme) => {
 });
 
 // --- eventos que mudam as condições ---
-chrome.tabs.onActivated.addListener(() => registrar());
-chrome.tabs.onUpdated.addListener((_id, info, aba) => {
-  if (aba.active && (info.url || info.status === 'complete')) registrar();
+chrome.tabs.onCreated.addListener(() => registrar());
+chrome.tabs.onUpdated.addListener((_id, info) => {
+  if (info.url || info.status === 'complete') registrar();
 });
+chrome.tabs.onReplaced.addListener(() => registrar());
 chrome.tabs.onRemoved.addListener(() => registrar());
-chrome.windows.onFocusChanged.addListener(() => registrar());
-chrome.idle.onStateChanged.addListener((estado) => registrar({ estadoOcioso: estado }));
+chrome.windows.onRemoved.addListener(() => registrar());
+chrome.idle.onStateChanged.addListener((estado) => registrar({ estado }));
 
 chrome.runtime.onInstalled.addListener(async () => {
   await garantirAlarmes();
-  await registrar();
+  await registrar({ desktop: true });
 });
 chrome.runtime.onStartup.addListener(async () => {
   await garantirAlarmes();
-  await chrome.storage.local.set({ ativoDesde: null });
-  await registrar();
+  await chrome.storage.local.set({ ativoDesde: null }); // o tempo com o Chrome fechado não conta pelas abas
+  await registrar({ desktop: true });
   await sincronizar('navegador aberto');
 });
 
 // Mensagens da página de opções e do popup
 chrome.runtime.onMessage.addListener((msg, _remetente, responder) => {
-  if (msg?.tipo === 'registrar') registrar().then(responder);
+  if (msg?.tipo === 'registrar') registrar({ desktop: true }).then(responder);
   else if (msg?.tipo === 'sincronizar') sincronizar('manual').then(responder);
   else return false;
   return true;
 });
 
 // Para os testes e para depuração no console do service worker.
-globalThis.horasGithub = { registrar, sincronizar, condicoesAtivas, sensores };
+globalThis.horasGithub = { registrar, sincronizar, sensores, abasGithub };

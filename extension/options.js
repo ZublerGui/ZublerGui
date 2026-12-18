@@ -28,6 +28,15 @@ async function carregar() {
   mostrarStatus(ultimoSync);
 }
 
+async function mostrarDesktop() {
+  const { desktop } = await chrome.runtime.sendMessage({ tipo: 'registrar' });
+  $('desktop').textContent = desktop?.instalado
+    ? `Conectado: ${desktop.rodando ? 'GitHub Desktop aberto, contando.' : 'GitHub Desktop fechado.'}`
+    : 'Não instalado: só o site e o app do Chrome estão sendo contados.';
+  $('instalar-desktop').hidden = Boolean(desktop?.instalado);
+  $('comando-desktop').textContent = `powershell -ExecutionPolicy Bypass -File .\\desktop\\instalar.ps1 -IdExtensao ${chrome.runtime.id}`;
+}
+
 $('form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const repo = $('repo').value.trim() || 'ZublerGui/ZublerGui';
@@ -40,6 +49,7 @@ $('sincronizar').addEventListener('click', async () => {
   mostrarStatus({ ok: true, mensagem: 'Sincronizando…' });
   mostrarStatus(await chrome.runtime.sendMessage({ tipo: 'sincronizar' }));
   carregar();
+mostrarDesktop();
 });
 
 $('apagar').addEventListener('click', async () => {
@@ -49,3 +59,4 @@ $('apagar').addEventListener('click', async () => {
 });
 
 carregar();
+mostrarDesktop();

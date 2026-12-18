@@ -7,7 +7,7 @@
 </head>
 <body>
   <h1>Horas no GitHub</h1>
-  <p class="suave">Conta o tempo em que uma aba do github.com está ativa, a janela do Chrome está em foco e você não está ocioso (60 s sem mexer no mouse ou teclado). O total por dia é enviado para <code>data/hours.json</code> do repositório do perfil.</p>
+  <p class="suave">Conta o tempo com o GitHub aberto: site, app do Chrome e GitHub Desktop. Basta uma aba do github.com aberta em qualquer janela (mesmo em segundo plano, sem foco, inclusive a janela do app do GitHub) ou o GitHub Desktop aberto. Várias abas, ou site e Desktop juntos, contam uma vez só. Só pausa com o computador bloqueado ou dormindo. O total por dia é enviado para <code>data/hours.json</code> do repositório do perfil.</p>
 
   <form id="form">
     <label for="token">Token fine-grained do GitHub</label>
@@ -28,6 +28,13 @@
   </form>
 
   <div id="status" class="status" role="status" hidden></div>
+
+  <h2>GitHub Desktop</h2>
+  <p id="desktop" class="suave">Verificando…</p>
+  <div id="instalar-desktop" hidden>
+    <p class="suave">Para contar o GitHub Desktop (mesmo com o Chrome fechado), rode uma vez no PowerShell, dentro da pasta do repositório (não precisa de administrador):</p>
+    <pre><code id="comando-desktop"></code></pre>
+  </div>
 
   <h2>Últimos dias</h2>
   <table>

@@ -48,6 +48,48 @@ export function distribuir(dias, inicio, fim) {
   return saida;
 }
 
+/** Ordena e junta trechos [inicio, fim] que se sobrepõem ou se encostam (a união deles). */
+export function juntarTrechos(lista) {
+  const ordenados = lista.filter(([a, b]) => b > a).map(([a, b]) => [a, b]).sort((x, y) => x[0] - y[0]);
+  const saida = [];
+  for (const [a, b] of ordenados) {
+    const ultimo = saida[saida.length - 1];
+    if (ultimo && a <= ultimo[1]) ultimo[1] = Math.max(ultimo[1], b);
+    else saida.push([a, b]);
+  }
+  return saida;
+}
+
+/**
+ * Acrescenta o trecho [inicio, fim) em `trechos` ({ "AAAA-MM-DD": [[ini, fim], ...] }),
+ * cortando na meia-noite de Cuiabá e juntando com o que já existe: o mesmo tempo nunca conta duas vezes.
+ */
+export function adicionarTrecho(trechos, inicio, fim) {
+  const saida = { ...trechos };
+  let t = inicio;
+  while (t < fim) {
+    const corte = Math.min(fim, t + msAteMeiaNoite(t));
+    const dia = diaEmCuiaba(t);
+    saida[dia] = juntarTrechos([...(saida[dia] ?? []), [t, corte]]);
+    t = corte;
+  }
+  return saida;
+}
+
+/** Segundos cobertos pela união dos trechos. */
+export function segundosDosTrechos(lista) {
+  return juntarTrechos(lista).reduce((soma, [a, b]) => soma + (b - a) / 1000, 0);
+}
+
+/** { dia: segundos } = segundos antigos (`base`) + união dos trechos do dia. */
+export function calcularDias(base, trechos) {
+  const saida = { ...base };
+  for (const [dia, lista] of Object.entries(trechos)) {
+    saida[dia] = Math.round(((saida[dia] ?? 0) + segundosDosTrechos(lista)) * 1000) / 1000;
+  }
+  return ordenar(saida);
+}
+
 /** { dia: segundos } -> { dia: horas com 2 casas } (descarta dias com 0). */
 export function segundosParaHoras(dias) {
   const saida = {};
