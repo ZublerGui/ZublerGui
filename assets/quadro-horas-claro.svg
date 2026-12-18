@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="806" height="252" viewBox="0 0 806 252" role="img" aria-labelledby="titulo desc">
-<title id="titulo">2,5 h no GitHub no último ano</title>
+<title id="titulo">3,1 h no GitHub no último ano</title>
 <desc id="desc">Quadro de horas de uso do GitHub por dia, de 14/12/2025 a 18/12/2026. 2 dias com uso.</desc>
 <style>
   text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; fill: #1f2328; }
@@ -11,7 +11,7 @@
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
 <rect x="0.5" y="0.5" width="805" height="251" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
-<text x="20" y="40" data-total="2.5300"><tspan font-size="26" font-weight="700">2,5 h</tspan><tspan dx="10" font-size="14" class="suave">no GitHub no último ano · 2 dias ativos</tspan></text>
+<text x="20" y="40" data-total="3.0700"><tspan font-size="26" font-weight="700">3,1 h</tspan><tspan dx="10" font-size="14" class="suave">no GitHub no último ano · 2 dias ativos</tspan></text>
 <text x="786" y="40" font-size="12" class="suave" text-anchor="end" data-nota="cabecalho">contagem iniciada em 17/12/2026 · atualizado em 18/12/2026</text>
 <text x="44" y="84" font-size="11" class="suave">dez</text>
 <text x="86" y="84" font-size="11" class="suave">jan</text>
@@ -399,7 +399,7 @@
 <rect x="772" y="120" width="11" height="11" rx="2.5" fill="#ebeef1" class="q" stroke="#dde2e7" stroke-width="1" style="animation-delay:0.936s" data-dia="2026-12-15" data-horas="0" data-faixa="vazio"><title>ter, 15 de dez. de 2026: sem uso</title></rect>
 <rect x="772" y="134" width="11" height="11" rx="2.5" fill="#ebeef1" class="q" stroke="#dde2e7" stroke-width="1" style="animation-delay:0.936s" data-dia="2026-12-16" data-horas="0" data-faixa="vazio"><title>qua, 16 de dez. de 2026: sem uso</title></rect>
 <rect x="772" y="148" width="11" height="11" rx="2.5" fill="#2f6fed" class="q" style="animation-delay:0.936s" data-dia="2026-12-17" data-horas="0.43" data-faixa="azul"><title>qui, 17 de dez. de 2026: 26 min</title></rect>
-<rect x="772" y="162" width="11" height="11" rx="2.5" fill="#1f9d55" class="q hoje" stroke="#1f2328" stroke-width="1.5" style="animation-delay:0.936s" data-dia="2026-12-18" data-horas="2.1" data-faixa="verde"><title>sex, 18 de dez. de 2026: 2 h 6 min</title></rect>
+<rect x="772" y="162" width="11" height="11" rx="2.5" fill="#1f9d55" class="q hoje" stroke="#1f2328" stroke-width="1.5" style="animation-delay:0.936s" data-dia="2026-12-18" data-horas="2.64" data-faixa="verde"><title>sex, 18 de dez. de 2026: 2 h 38 min</title></rect>
 </g>
 <g data-legenda="faixas">
 <rect x="44" y="206" width="11" height="11" rx="2.5" fill="#ebeef1" stroke="#dde2e7" data-legenda-faixa="vazio"/><text x="61" y="216" font-size="12" class="suave">sem uso</text>
