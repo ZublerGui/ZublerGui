@@ -15,7 +15,7 @@
   <img src="assets/grafico-faixas-claro.svg" width="100%" alt="Gráfico de barras com quantos dias do último ano caíram em cada faixa de horas e a média de horas por dia ativo.">
 </picture>
 
-<sub>As horas são medidas por uma <a href="extension/">extensão do Chrome</a> que eu fiz: ela só conta enquanto uma aba do GitHub está ativa, a janela está em foco e eu estou mexendo no computador. Um robô do GitHub Actions redesenha o quadro todo dia.</sub>
+<sub>As horas são medidas por uma <a href="extension/">extensão do Chrome</a> que eu fiz: ela conta o tempo com o GitHub aberto (site, app do Chrome e GitHub Desktop) e só pausa com o computador bloqueado ou dormindo. Um robô do GitHub Actions redesenha o quadro todo dia.</sub>
 
 ## Sobre mim
 
@@ -53,7 +53,7 @@ Sou desenvolvedor júnior focado em **Full Stack**, de Sinop, Mato Grosso. Trans
 
 O GitHub não registra tempo de uso, então eu medi do meu jeito:
 
-1. A extensão em [`extension/`](extension/) conta os segundos em que uma aba do `github.com` está ativa, com a janela em foco e sem 60 s de ociosidade.
+1. A extensão em [`extension/`](extension/) conta o tempo com o GitHub aberto (site, app do Chrome e GitHub Desktop): basta uma aba do `github.com` aberta, mesmo em segundo plano, ou o GitHub Desktop aberto. Várias abas, ou site e Desktop juntos, contam uma vez só, e o tempo com o computador bloqueado ou dormindo não conta.
 2. A cada hora (e na virada do dia) ela soma o total do dia em [`data/hours.json`](data/hours.json), no fuso de Cuiabá, sem apagar dias já salvos.
 3. O [GitHub Actions](.github/workflows/atualizar-quadro.yml) roda [`scripts/gerar-quadro.mjs`](scripts/gerar-quadro.mjs) e redesenha os SVGs em [`assets/`](assets/).
 

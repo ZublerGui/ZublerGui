@@ -17,5 +17,6 @@ export default defineConfig({
   projects: [
     { name: 'svgs', testMatch: /(quadro|grafico)\.spec\.js/ },
     { name: 'extensao', testMatch: /extensao\.spec\.js/ },
+    { name: 'desktop', testMatch: /desktop\.spec\.js/ },
   ],
 });
