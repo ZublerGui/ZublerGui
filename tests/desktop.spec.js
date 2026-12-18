@@ -10,7 +10,8 @@ import { registrar, sensores, test as testExtensao } from './apoio/extensao.js';
 
 const PASTA = resolve('desktop');
 const POWERSHELL = ['powershell.exe', 'pwsh'].find((exe) => spawnSync(exe, ['-NoProfile', '-Command', 'exit 0']).status === 0);
-const PROCESSO_ABERTO = 'node'; // o próprio Playwright: um processo que com certeza está rodando
+// O próprio PowerShell que roda o script: com certeza está aberto. (No Linux o Node aparece como "MainThread".)
+const PROCESSO_ABERTO = POWERSHELL?.replace(/\.exe$/, '');
 const PROCESSO_FECHADO = 'processo-que-nao-existe-horas';
 
 const test = base.extend({
@@ -123,7 +124,7 @@ testExtensao.describe('Native Messaging de verdade (Windows)', () => {
   testExtensao.skip(process.platform !== 'win32' || !process.env.HORAS_E2E_NATIVO, 'só no Windows, com HORAS_E2E_NATIVO=1');
   const raiz = join(tmpdir(), `horas-e2e-${process.pid}`);
   const chaves = ['Software\\Chromium\\NativeMessagingHosts', 'Software\\Google\\Chrome for Testing\\NativeMessagingHosts'];
-  testExtensao.use({ envExtra: { HORAS_GITHUB_DIR: join(raiz, 'dados'), HORAS_GITHUB_PROCESSO: PROCESSO_ABERTO } });
+  testExtensao.use({ envExtra: { HORAS_GITHUB_DIR: join(raiz, 'dados'), HORAS_GITHUB_PROCESSO: 'powershell' } });
 
   testExtensao('extensão recebe do host os trechos do Desktop e conta uma vez só', async ({ worker }) => {
     const id = new URL(worker.url()).host;

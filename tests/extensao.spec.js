@@ -127,8 +127,7 @@ test.describe('no Chromium com a extensão', () => {
     expect(await segundosHoje(worker)).toBeGreaterThan(bloqueado + 1.5);
   });
 
-  test('divide na virada do dia, não conta o tempo dormindo e não duplica', async ({ contexto, worker }) => {
-    await (await contexto.newPage()).goto('https://github.com/ZublerGui');
+  test('divide na virada do dia, não conta o tempo dormindo e não duplica', async ({ worker }) => {
     // 00:00 em Cuiabá (UTC-4) de 5 dias atrás: longe do tempo real que os outros eventos registram hoje.
     const dia = diaEmCuiaba(Date.now() - 5 * 86400_000);
     const meiaNoite = Date.parse(`${dia}T04:00:00Z`);
@@ -138,8 +137,11 @@ test.describe('no Chromium com a extensão', () => {
       return { ontem: d[ontem], dia: d[dia] };
     };
 
+    // Relógio fixo e "GitHub aberto" (Desktop simulado); esvazia a fila antes de montar o cenário,
+    // para nenhum evento com o relógio real atravessar o teste.
+    await sensores(worker, { agoraFixo: meiaNoite + 45_000, desktopFalso: { ok: true, rodando: true, trechos: [] } });
+    await registrar(worker, { desktop: true });
     await worker.evaluate((t) => chrome.storage.local.set({ ativoDesde: t - 30_000 }), meiaNoite);
-    await sensores(worker, { agoraFixo: meiaNoite + 45_000 });
     await registrar(worker);
     expect(await dias()).toEqual({ ontem: 30, dia: 45 });
 
