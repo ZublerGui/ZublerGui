@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="806" height="270" viewBox="0 0 806 270" role="img" aria-labelledby="titulo desc">
 <title id="titulo">Dias do último ano em cada faixa de horas</title>
-<desc id="desc">Dias do último ano em cada faixa de horas. 0–2 h: 2 dias; 2–4 h: 0 dias; 4–6 h: 0 dias; 6–8 h: 1 dias; acima de 8 h: 0 dias. média de 2 h 32 min por dia ativo.</desc>
+<desc id="desc">Dias do último ano em cada faixa de horas. 0–2 h: 2 dias; 2–4 h: 0 dias; 4–6 h: 0 dias; 6–8 h: 1 dias; acima de 8 h: 0 dias. média de 2 h 52 min por dia ativo.</desc>
 <style>
   text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; fill: #1f2328; }
   .suave { fill: #59636e; }
@@ -13,7 +13,7 @@
 <rect x="0.5" y="0.5" width="805" height="269" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
 <text x="20" y="36" font-size="16" font-weight="600">Dias por faixa de horas</text>
 <text x="20" y="56" font-size="12" class="suave">quantos dias do último ano caíram em cada cor do quadro</text>
-<text x="786" y="38" font-size="22" font-weight="700" text-anchor="end" data-media="2.5400">2,5 h</text>
+<text x="786" y="38" font-size="22" font-weight="700" text-anchor="end" data-media="2.8733">2,9 h</text>
 <text x="786" y="56" font-size="12" class="suave" text-anchor="end">média por dia ativo · 3 dias</text>
 <line x1="44" y1="218.5" x2="782" y2="218.5" stroke="#d1d9e0" stroke-width="1"/>
 <path class="barra" d="M75.8,218 V102 Q75.8,98 79.8,98 H155.8 Q159.8,98 159.8,102 V218 Z" fill="#2f6fed" style="animation-delay:0.00s" data-barra="azul" data-dias="2"><title>0–2 h: 2 dias</title></path>
