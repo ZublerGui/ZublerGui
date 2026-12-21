@@ -38,12 +38,20 @@ Sou desenvolvedor júnior focado em **Full Stack**, de Sinop, Mato Grosso. Trans
       <p><a href="https://github.com/ZublerGui/ULTRON">Código</a></p>
     </td>
   </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3>ICMS-ST MT</h3>
+      <p>Programa para Windows que calcula e confere o ICMS-ST de Mato Grosso a partir da planilha do setor fiscal e dos XMLs das NF-e. Liga cada item da nota a uma linha da planilha, compara campo a campo e preenche o cálculo dentro da própria planilha. Segue só a legislação de MT (RICMS/MT Anexo X e Portaria SEFAZ 195/2019): toda MVA, PMPF e alíquota vem de uma tabela de regras com o ato normativo e a vigência. Se faltar um dado, o item fica pendente em vez de receber um valor chutado.</p>
+      <p>Feito em C# com .NET 8 e interface em WebView2 sem acesso à rede. O banco é SQLite criptografado (SQLCipher, chave protegida pela DPAPI), com registro de ações encadeado por hash. Tem testes E2E com Playwright e instalador próprio que não pede administrador.</p>
+      <p>Repositório privado</p>
+    </td>
+  </tr>
 </table>
 
 ## Com o que eu trabalho
 
 - **Front-end:** HTML, CSS, JavaScript, TypeScript, Astro, GSAP, Three.js
-- **Back-end e ferramentas:** Node.js, Electron, Git, GitHub Actions
+- **Back-end e ferramentas:** Node.js, C#, .NET 8, SQLite, Electron, Git, GitHub Actions
 - **Qualidade:** Playwright (testes e2e), Lighthouse, acessibilidade
 
 <details>
