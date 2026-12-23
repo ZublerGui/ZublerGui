@@ -23,35 +23,40 @@ Sou desenvolvedor júnior focado em **Full Stack**, de Sinop, Mato Grosso. Trans
 
 ## Projetos
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/ZublerGui/TechStore">TechStore</a></h3>
-      <p>Comparador de preços de peças de PC (KaBuM, Terabyte e Pichau). Cada preço mostra a loja, o link e a data da consulta; sem preço verificado, aparece “preço não encontrado”.</p>
-      <p>Astro 7 estático com ilhas em TypeScript puro, scroll story com GSAP e Three.js carregado depois do LCP, design system próprio em CSS e Lighthouse mobile 99–100.</p>
-      <p><a href="https://zublergui.github.io/TechStore/">Ver no ar</a> · <a href="https://github.com/ZublerGui/TechStore">Código</a></p>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/ZublerGui/ULTRON">ULTRON</a></h3>
-      <p>Barra de vidro fixa no topo da tela do Windows com o que eu olho o dia todo: hora, clima da cidade, uso de hardware do computador e um painel com o desempenho das entregas no GitHub.</p>
-      <p>Feito em JavaScript com Electron, HTML e CSS puros. Inicia com o Windows, fica na bandeja e abre o campo de comando com <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>J</kbd>.</p>
-      <p><a href="https://github.com/ZublerGui/ULTRON">Código</a></p>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top">
-      <h3>ICMS-ST MT</h3>
-      <p>Programa para Windows que calcula e confere o ICMS-ST de Mato Grosso a partir da planilha do setor fiscal e dos XMLs das NF-e. Liga cada item da nota a uma linha da planilha, compara campo a campo e preenche o cálculo dentro da própria planilha. Segue só a legislação de MT (RICMS/MT Anexo X e Portaria SEFAZ 195/2019): toda MVA, PMPF e alíquota vem de uma tabela de regras com o ato normativo e a vigência. Se faltar um dado, o item fica pendente em vez de receber um valor chutado.</p>
-      <p>Feito em C# com .NET 8 e interface em WebView2 sem acesso à rede. O banco é SQLite criptografado (SQLCipher, chave protegida pela DPAPI), com registro de ações encadeado por hash. Tem testes E2E com Playwright e instalador próprio que não pede administrador.</p>
-      <p>Repositório privado</p>
-    </td>
-  </tr>
-</table>
+### [TechStore](https://zublergui.github.io/TechStore/)
+
+<a href="https://zublergui.github.io/TechStore/"><img src="assets/projetos/techstore.webp" width="100%" alt="Página inicial da TechStore: título “Preço pelo desempenho, peça por peça”, campo de busca, botões das 8 categorias de peças e uma placa de vídeo em 3D"></a>
+
+**Loja de peças de PC em que o preço de cada peça sai do índice de desempenho dela:** a mais fraca nunca custa mais que a mais forte. Tem placa de vídeo em 3D, montador de PC com checagem de compatibilidade e conversa com vendedores com alertas de golpe. Ainda não tem checkout.
+
+<sub>Astro, TypeScript, GSAP e Three.js</sub>
+
+[Ver o site](https://zublergui.github.io/TechStore/) · [Código](https://github.com/ZublerGui/TechStore)
+
+### [ULTRON](https://github.com/ZublerGui/ULTRON)
+
+<a href="https://github.com/ZublerGui/ULTRON"><img src="assets/projetos/ultron.webp" width="100%" alt="Central do ULTRON sob a barra no topo da tela: esfera de partículas vermelhas no centro, medidores do Claude e do computador à esquerda e uma conversa sobre Marte à direita"></a>
+
+**Barra de vidro no topo do Windows com assistente de voz ligado ao Claude,** painel do GitHub e do clima, cofre de senhas criptografado e atalhos. Tem quatro temas e uma Central holográfica com animação de abertura.
+
+<sub>Electron, JavaScript, HTML e CSS</sub>
+
+[Código](https://github.com/ZublerGui/ULTRON)
+
+### ICMS-ST MT
+
+<picture><img src="assets/projetos/icms-st-mt.png" width="100%" alt="Tela do ICMS-ST MT com um item de nota fictício retido a menor: ICMS-ST calculado de R$ 168,00, R$ 150,00 na nota, diferença de R$ 18,00 e a conferência entre planilha e XML"></picture>
+
+**Programa para Windows que confere o ICMS-ST de Mato Grosso produto por produto.** Lê os XMLs das notas fiscais e uma planilha Excel, calcula o imposto e aponta retenção errada, diferenças entre planilha e nota e dados que faltam. Roda no próprio computador, com banco criptografado e memória de cálculo com a base legal.
+
+<sub>C#, .NET 8, WebView2 e SQLite</sub>
+
+Repositório privado
 
 ## Com o que eu trabalho
 
 - **Front-end:** HTML, CSS, JavaScript, TypeScript, Astro, GSAP, Three.js
-- **Back-end e ferramentas:** Node.js, C#, .NET 8, SQLite, Electron, Git, GitHub Actions
+- **Back-end e ferramentas:** Node.js, C#, .NET 8, SQLite, Electron, API do Claude, Git, GitHub Actions
 - **Qualidade:** Playwright (testes e2e), Lighthouse, acessibilidade
 
 <details>
